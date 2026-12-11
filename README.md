@@ -4,7 +4,7 @@
 
 `baton-ramp` is a connector for built using the [Baton SDK](https://github.com/conductorone/baton-sdk).
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more the project in general.
 
 # Prerequisites
 
@@ -41,17 +41,15 @@ baton resources
 ```
 # Access token auth
 docker run --rm -v $(pwd):/out -e BATON_TOKEN=<your-ramp-token> public.ecr.aws/conductorone/baton-ramp:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 
 # OAuth 2.0 client credentials
 docker run --rm -v $(pwd):/out -e BATON_RAMP_CLIENT_ID=<client-id> -e BATON_RAMP_CLIENT_SECRET=<client-secret> public.ecr.aws/conductorone/baton-ramp:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-ramp/cmd/baton-ramp@main
 
 BATON_TOKEN=<your-ramp-token> baton-ramp
